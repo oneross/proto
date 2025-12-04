@@ -1,0 +1,43 @@
+# Mode Configuration
+# Refresh intervals and thresholds for each mode
+
+start:
+  refresh_interval_seconds: 60
+  start_to_spec_threshold: 5  # points needed to transition to SPEC
+
+spec:
+  refresh_interval_seconds: 15
+  scroll_speed_px_per_second: 50
+  scroll_resume_delay_seconds: 15
+  spec_to_wireframe_threshold: 10  # points needed for WIREFRAME
+
+wireframe:
+  refresh_interval_seconds: 5
+  wireframe_to_demo_threshold: 12  # points needed for DEMO
+  # Trigger phrases (case-insensitive, partial match)
+  demo_trigger_phrases:
+    - "show me the real thing"
+    - "let's build it"
+    - "build it"
+    - "make it real"
+
+demo:
+  refresh_interval_seconds: 10
+  guest_app_port: 5174
+  # Trigger phrases for shipping
+  ship_trigger_phrases:
+    - "ship it"
+    - "let's export"
+    - "download"
+    - "we're done"
+
+ship:
+  export_dir: ./exports
+  include_spec: true
+  include_readme: true
+
+# Debug settings
+debug:
+  trace_file: ./claude-trace.log
+  task_dir: ./tasks
+  show_scoring: true

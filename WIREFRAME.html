@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickPoll - Wireframe</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Patrick+Hand&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background: #f5f0e8;
+            background-image: 
+                linear-gradient(90deg, rgba(200,200,200,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(200,200,200,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 10px;
+            transform: rotate(-1deg);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #636e72;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .screen {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 
+                3px 3px 0 #2d3436,
+                -1px -1px 0 #2d3436,
+                1px -1px 0 #2d3436,
+                -1px 1px 0 #2d3436,
+                6px 6px 0 rgba(0,0,0,0.1);
+            transform: rotate(0.5deg);
+        }
+        
+        .screen:nth-child(even) {
+            transform: rotate(-0.5deg);
+        }
+        
+        .screen-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #fdcb6e;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 2px 2px 0 #2d3436;
+            transform: rotate(-2deg);
+        }
+        
+        .screen-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #2d3436;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #dfe6e9;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.2rem;
+            border: 2px solid #2d3436;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 3px 3px 0 #2d3436;
+        }
+        
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 #2d3436;
+        }
+        
+        .btn-primary {
+            background: #74b9ff;
+            color: #2d3436;
+        }
+        
+        .btn-secondary {
+            background: #a29bfe;
+            color: #2d3436;
+        }
+        
+        .btn-success {
+            background: #55efc4;
+            color: #2d3436;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1rem;
+            border: 2px dashed #b2bec3;
+            border-radius: 8px;
+            background: #fafafa;
+            margin-bottom: 15px;
+        }
+        
+        .input-field::placeholder {
+            color: #b2bec3;
+        }
+        
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: #ffeaa7;
+            border: 2px solid #2d3436;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 2px 2px 0 #2d3436;
+        }
+        
+        .option-bullet {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #2d3436;
+            border-radius: 50%;
+            margin-right: 12px;
+            background: #fff;
+        }
+        
+        .option-text {
+            font-size: 1.1rem;
+            color: #2d3436;
+        }
+        
+        .add-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border: 2px dashed #b2bec3;
+            border-radius: 8px;
+            color: #636e72;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .add-option:hover {
+            border-color: #74b9ff;
+            color: #74b9ff;
+        }
+        
+        .result-bar {
+            margin-bottom: 15px;
+        }
+        
+        .result-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .result-track {
+            height: 30px;
+            background: #dfe6e9;
+            border-radius: 8px;
+            border: 2px solid #2d3436;
+            overflow: hidden;
+            box-shadow: 2px 2px 0 #2d3436;
+        }
+        
+        .result-fill {
+            height: 100%;
+            border-radius: 6px 0 0 6px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            color: #2d3436;
+            font-weight: 600;
+        }
+        
+        .result-fill.fill-1 {
+            width: 45%;
+            background: linear-gradient(90deg, #74b9ff, #a29bfe);
+        }
+        
+        .result-fill.fill-2 {
+            width: 35%;
+            background: linear-gradient(90deg, #55efc4, #81ecec);
+        }
+        
+        .result-fill.fill-3 {
+            width: 20%;
+            background: linear-gradient(90deg, #ffeaa7, #fdcb6e);
+        }
+        
+        .vote-count {
+            text-align: center;
+            padding: 15px;
+            background: #dfe6e9;
+            border-radius: 8px;
+            border: 2px solid #2d3436;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            box-shadow: 2px 2px 0 #2d3436;
+        }
+        
+        .share-link {
+            display: flex;
+            align-items: center;
+            background: #f0f0f0;
+            border: 2px dashed #2d3436;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin: 15px 0;
+        }
+        
+        .share-link-text {
+            flex: 1;
+            font-size: 0.9rem;
+            color: #636e72;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .copy-btn {
+            background: #fdcb6e;
+            border: 2px solid #2d3436;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-family: 'Patrick Hand', cursive;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 #2d3436;
+        }
+        
+        .recent-polls {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed #dfe6e9;
+        }
+        
+        .recent-title {
+            font-size: 1rem;
+            color: #636e72;
+            margin-bottom: 10px;
+        }
+        
+        .recent-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #fafafa;
+            border: 1px solid #dfe6e9;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        
+        .recent-question {
+            font-size: 0.95rem;
+            color: #2d3436;
+        }
+        
+        .recent-votes {
+            font-size: 0.85rem;
+            color: #636e72;
+        }
+        
+        .arrow {
+            font-size: 1.5rem;
+            text-align: center;
+            color: #b2bec3;
+            margin: 10px 0;
+        }
+        
+        .live-badge {
+            display: inline-block;
+            background: #ff7675;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .phone-frame {
+            border: 3px solid #2d3436;
+            border-radius: 24px;
+            padding: 10px;
+            background: #2d3436;
+            margin-bottom: 25px;
+        }
+        
+        .phone-screen {
+            background: #fff;
+            border-radius: 16px;
+            padding: 15px;
+            min-height: 400px;
+        }
+        
+        .phone-notch {
+            width: 80px;
+            height: 6px;
+            background: #2d3436;
+            border-radius: 3px;
+            margin: 0 auto 15px;
+        }
+        
+        .flow-arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: #74b9ff;
+            margin: 15px 0;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+        
+        .annotation {
+            position: relative;
+            background: #fff9c4;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            transform: rotate(-1deg);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+        
+        .annotation::before {
+            content: "📝";
+            margin-right: 5px;
+        }
+        
+        .sketchy-underline {
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: #ff7675;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ QuickPoll</h1>
+        <p class="subtitle">No more endless Slack threads! 🎉</p>
+        
+        <!-- Screen 1: Create Poll -->
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="screen-label">Screen 1</div>
+                <div class="screen-title">Create a Poll</div>
+                
+                <div class="input-field" style="color: #2d3436;">
+                    What's your question?
+                </div>
+                
+                <div class="annotation">Type your burning question here!</div>
+                
+                <div class="option-item">
+                    <div class="option-bullet"></div>
+                    <span class="option-text">🍕 Pizza from Tony's</span>
+                </div>
+                
+                <div class="option-item">
+                    <div class="option-bullet"></div>
+                    <span class="option-text">🍜 Thai Palace</span>
+                </div>
+                
+                <div class="option-item">
+                    <div class="option-bullet"></div>
+                    <span class="option-text">🥗 Salad Bar</span>
+                </div>
+                
+                <div class="add-option">
+                    + Add another option
+                </div>
+                
+                <button class="btn btn-primary">Create Poll 🚀</button>
+                
+                <div class="recent-polls">
+                    <div class="recent-title">Your recent polls</div>
+                    <div class="recent-item">
+                        <span class="recent-question">Friday happy hour spot?</span>
+                        <span class="recent-votes">12 votes</span>
+                    </div>
+                    <div class="recent-item">
+                        <span class="recent-question">Sprint planning day?</span>
+                        <span class="recent-votes">8 votes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flow-arrow">⬇️</div>
+        
+        <!-- Screen 2: Share & Vote -->
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="screen-label">Screen 2</div>
+                <div class="screen-title">Vote on Poll</div>
+                
+                <p style="font-size: 1.3rem; margin-bottom: 15px; color: #2d3436;">
+                    Where should we go for lunch? 🍴
+                </p>
+                
+                <div class="annotation">No signup needed - just tap & vote!</div>
+                
+                <div class="option-item" style="background: #fff; cursor: pointer;">
+                    <div class="option-bullet"></div>
+                    <span class="option-text">🍕 Pizza from Tony's</span>
+                </div>
+                
+                <div class="option-item" style="background: #74b9ff; cursor: pointer;">
+                    <div class="option-bullet" style="background: #2d3436;"></div>
+                    <span class="option-text">🍜 Thai Palace ✓</span>
+                </div>
+                
+                <div class="option-item" style="background: #fff; cursor: pointer;">
+                    <div class="option-bullet"></div>
+                    <span class="option-text">🥗 Salad Bar</span>
+                </div>
+                
+                <button class="btn btn-success" style="margin-top: 20px;">Submit Vote ✨</button>
+                
+                <div class="share-link">
+                    <span class="share-link-text">quickpoll.app/p/a7x9k2m</span>
+                    <button class="copy-btn">Copy 📋</button>
+                </div>
+                
+                <p style="text-align: center; color: #636e72; font-size: 0.9rem;">
+                    Share this link with your team!
+                </p>
+            </div>
+        </div>
+        
+        <div class="flow-arrow">⬇️</div>
+        
+        <!-- Screen 3: Results -->
+        <div class="phone-frame">
+            <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="screen-label">Screen 3</div>
+                <div class="screen-title">
+                    Results <span class="live-badge">● LIVE</span>
+                </div>
+                
+                <p style="font-size: 1.2rem; margin-bottom: 20px; color: #2d3436;">
+                    Where should we go for lunch? 🍴
+                </p>
+                
+                <div class="result-bar">
+                    <div class="result-label">
+                        <span>🍕 Pizza from Tony's</span>
+                        <span>45%</span>
+                    </div>
+                    <div class="result-track">
+                        <div class="result-fill fill-1">9</div>
+                    </div>
+                </div>
+                
+                <div class="result-bar">
+                    <div class="result-label">
+                        <span>🍜 Thai Palace</span>
+                        <span>35%</span>
+                    </div>
+                    <div class="result-track">
+                        <div class="result-fill fill-2">7</div>
+                    </div>
+                </div>
+                
+                <div class="result-bar">
+                    <div class="result-label">
+                        <span>🥗 Salad Bar</span>
+                        <span>20%</span>
+                    </div>
+                    <div class="result-track">
+                        <div class="result-fill fill-3">4</div>
+                    </div>
+                </div>
+                
+                <div class="vote-count">
+                    🗳️ <strong>20</strong> total votes
+                </div>
+                
+                <div class="annotation" style="margin-top: 15px;">
+                    Updates in real-time as votes come in!
+                </div>
+                
+                <button class="btn btn-secondary" style="margin-top: 15px;">Create New Poll ➕</button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; color: #b2bec3; font-size: 0.9rem; margin-top: 20px;">
+            <p>~ wireframe mockup ~</p>
+            <p>3 screens • mobile-first • no chaos 🎯</p>
+        </div>
+    </div>
+</body>
+</html>
